@@ -18,6 +18,37 @@ public class CalculadoraTarifaEnvio {
     private static final int LIMITE_DESCUENTO_MINIMO = 5;
     
     /**
+     * Valida que los parámetros de entrada sean positivos.
+     * 
+     * @param numPaquetes Número de paquetes a validar
+     * @param costeBase Coste base a validar
+     * @throws IllegalArgumentException Si algún parámetro es negativo
+     */
+    private void validarEntradas(int numPaquetes, double costeBase) {
+        if (numPaquetes < 0 || costeBase < 0) {
+            throw new IllegalArgumentException("El número de paquetes y el coste base deben ser positivos");
+        }
+    }
+    
+    /**
+     * Calcula el porcentaje de descuento según el número de paquetes.
+     * 
+     * @param numPaquetes Número de paquetes del pedido
+     * @return Porcentaje de descuento a aplicar
+     */
+    private double calcularPorcentajeDescuento(int numPaquetes) {
+        if (numPaquetes > LIMITE_DESCUENTO_MAXIMO) {
+            return DESCUENTO_MAXIMO;
+        } else if (numPaquetes > LIMITE_DESCUENTO_MEDIO) {
+            return DESCUENTO_MEDIO;
+        } else if (numPaquetes > LIMITE_DESCUENTO_MINIMO) {
+            return DESCUENTO_MINIMO;
+        } else {
+            return SIN_DESCUENTO;
+        }
+    }
+    
+    /**
      * Calcula la tarifa final de envío según el número de paquetes del pedido.
      * Aplica diferentes descuentos según los siguientes tramos:
      * - Más de 20 paquetes: 25% de descuento
@@ -31,20 +62,9 @@ public class CalculadoraTarifaEnvio {
      * @throws IllegalArgumentException Si el número de paquetes o el coste base son negativos
      */
     public double calcularTarifa(int numPaquetes, double costeBase) {
-        if (numPaquetes < 0 || costeBase < 0) {
-            throw new IllegalArgumentException("El número de paquetes y el coste base deben ser positivos");
-        }
+        validarEntradas(numPaquetes, costeBase);
         
-        double porcentajeDescuento;
-        if (numPaquetes > LIMITE_DESCUENTO_MAXIMO) {
-            porcentajeDescuento = DESCUENTO_MAXIMO;
-        } else if (numPaquetes > LIMITE_DESCUENTO_MEDIO) {
-            porcentajeDescuento = DESCUENTO_MEDIO;
-        } else if (numPaquetes > LIMITE_DESCUENTO_MINIMO) {
-            porcentajeDescuento = DESCUENTO_MINIMO;
-        } else {
-            porcentajeDescuento = SIN_DESCUENTO;
-        }
+        double porcentajeDescuento = calcularPorcentajeDescuento(numPaquetes);
         
         return costeBase - (costeBase * porcentajeDescuento);
     }
