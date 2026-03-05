@@ -6,6 +6,17 @@
  */
 public class CalculadoraTarifaEnvio {
     
+    // Constantes para los porcentajes de descuento
+    private static final double DESCUENTO_MAXIMO = 0.25;  // 25% para más de 20 paquetes
+    private static final double DESCUENTO_MEDIO = 0.15;   // 15% para más de 10 paquetes
+    private static final double DESCUENTO_MINIMO = 0.05;  // 5% para más de 5 paquetes
+    private static final double SIN_DESCUENTO = 0.0;      // 0% para 5 o menos paquetes
+    
+    // Constantes para los límites de paquetes
+    private static final int LIMITE_DESCUENTO_MAXIMO = 20;
+    private static final int LIMITE_DESCUENTO_MEDIO = 10;
+    private static final int LIMITE_DESCUENTO_MINIMO = 5;
+    
     /**
      * Calcula la tarifa final de envío según el número de paquetes del pedido.
      * Aplica diferentes descuentos según los siguientes tramos:
@@ -24,18 +35,18 @@ public class CalculadoraTarifaEnvio {
             throw new IllegalArgumentException("El número de paquetes y el coste base deben ser positivos");
         }
         
-        double descuento;
-        if (numPaquetes > 20) {
-            descuento = 0.25; // 25% de descuento en el envío
-        } else if (numPaquetes > 10) {
-            descuento = 0.15; // 15% de descuento
-        } else if (numPaquetes > 5) {
-            descuento = 0.05; // 5% de descuento
+        double porcentajeDescuento;
+        if (numPaquetes > LIMITE_DESCUENTO_MAXIMO) {
+            porcentajeDescuento = DESCUENTO_MAXIMO;
+        } else if (numPaquetes > LIMITE_DESCUENTO_MEDIO) {
+            porcentajeDescuento = DESCUENTO_MEDIO;
+        } else if (numPaquetes > LIMITE_DESCUENTO_MINIMO) {
+            porcentajeDescuento = DESCUENTO_MINIMO;
         } else {
-            descuento = 0; // Sin descuento
+            porcentajeDescuento = SIN_DESCUENTO;
         }
         
-        return costeBase - (costeBase * descuento);
+        return costeBase - (costeBase * porcentajeDescuento);
     }
     
     /**
