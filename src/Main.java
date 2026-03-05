@@ -10,36 +10,51 @@ void main() {
         /***
          *
          * @author Francisco Miguel Casas Méndez
-         * @param n
-         * @param c
+         * @param numPaquetes - Número de paquetes del envio
+         * @param coste - coste base del envío
+         * @param descuento - descuento en función del número de paquetes
          * @return
          */
 
-        int n;
-        double c;
+        final int numPaquetes = 22;
+        final double coste = 100;
         double resultado;
+        double descuento;
+
+        private double calcularPorcentajeDescuento() {
+            descuento = coste * numPaquetes;
+            return descuento;
+        }
+
 
         public double calcularTarifa() {
 
-            if (n < 0 || c < 0) {
+            if (numPaquetes < 0 || coste < 0) {
                 throw new IllegalArgumentException("El número de paquetes y el coste base deben ser positivos.");
             }
 
-            double d;
-
-            if (n > 20) {
-                d = 0.25; // 25% de descuento en el envío
-            } else if (n > 10) {
-                d = 0.15; // 15% de descuento
-            } else if (n > 5) {
-                d = 0.05; // 5% de descuento
+            if (numPaquetes > 20) {
+                descuento = 0.25; // 25% de descuento en el envío
+            } else if (numPaquetes > 10) {
+                descuento = 0.15; // 15% de descuento
+            } else if (numPaquetes > 5) {
+                descuento = 0.05; // 5% de descuento
             } else {
-                d = 0; // Sin descuento
+                descuento = 0; // Sin descuento
             }
 
-            return  resultado=c - (c * d);
+            return  resultado;
         }
 
+        @Override
+        public String toString() {
+            return "CalculadoraTarifaEnvio{" +
+                    "numPaquetes=" + numPaquetes +
+                    ", coste=" + coste +
+                    ", resultado=" + resultado +
+                    ", descuento=" + descuento +
+                    '}';
+        }
     }
 
 }
